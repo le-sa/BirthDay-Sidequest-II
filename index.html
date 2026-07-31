@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Questlog</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">GEBURTSTAG</p>
+          <h1>Sidequest <span class="byline" id="player-display">von …</span></h1>
+          <p class="subtitle">Es gibt drei Geschenke zu gewinnen.</p>
+          <p class="bonus-note">◆ +30 % XP für Quests mit einer Person, die eine andere Farbe hat.</p>
+        </div>
+      </header>
+
+      <section class="quest-area" aria-labelledby="quest-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AKTIVE MISSIONEN</p>
+            <h2 id="quest-heading">Deine Quests</h2>
+          </div>
+          <p id="quest-count" class="quest-count"></p>
+        </div>
+        <div id="quest-list" class="quest-list"></div>
+        <details id="completed-section" class="completed-section" hidden>
+          <summary><span>✓ Erledigte Quests</span><span id="completed-count"></span></summary>
+          <div id="completed-list" class="completed-list"></div>
+        </details>
+        <div id="empty-state" class="empty-state" hidden>
+          <span>✦</span>
+          <h3>Noch keine Quests</h3>
+          <p>Lege deine erste Mission an und sammle Erfahrung.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="level-bar" aria-label="Dein Fortschritt">
+      <div id="perk-panel" class="perk-panel" hidden></div>
+      <div class="level-row">
+        <div class="level-summary">
+          <span class="level-badge" id="level-badge">1</span>
+          <div>
+            <p class="eyebrow">AKTUELLER LEVEL</p>
+            <strong id="level-title">Novize</strong>
+          </div>
+        </div>
+        <div class="progress-details">
+          <div class="progress-labels"><span id="xp-label">0 / 100 XP</span><span id="total-xp">0 XP gesamt</span></div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="rank-up-overlay" class="rank-up-overlay" aria-live="polite" aria-atomic="true">
+      <div class="rank-up-card">
+        <p>RANGAUFSTIEG</p>
+        <strong id="rank-up-title"></strong>
+      </div>
+    </div>
+    <div id="dice-overlay" class="dice-overlay" aria-live="polite" aria-atomic="true">
+      <div class="dice-card">
+        <p>W20-WURF</p>
+        <div class="d20"><span id="d20-face">?</span><svg class="d20-facets" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 80,20 50,29" fill="#9b7cf0"/><polygon points="80,20 50,29 66,34" fill="#7652cf"/><polygon points="80,20 97,50 66,34" fill="#8d68e5"/><polygon points="97,50 66,34 72,50" fill="#5b3ba9"/><polygon points="97,50 80,80 72,50" fill="#7750cc"/><polygon points="80,80 72,50 65,66" fill="#4d3295"/><polygon points="80,80 50,98 65,66" fill="#6a48bb"/><polygon points="50,98 65,66 50,74" fill="#4b328b"/><polygon points="50,98 20,80 50,74" fill="#7954cf"/><polygon points="20,80 50,74 35,66" fill="#543797"/><polygon points="20,80 3,50 35,66" fill="#704ac0"/><polygon points="3,50 35,66 28,50" fill="#4a3188"/><polygon points="3,50 20,20 28,50" fill="#7651c9"/><polygon points="20,20 28,50 34,34" fill="#503692"/><polygon points="20,20 50,2 34,34" fill="#8a67dc"/><polygon points="50,2 34,34 50,29" fill="#6544af"/><polygon points="50,29 72,50 50,50" fill="#7150c1"/><polygon points="72,50 50,74 50,50" fill="#563a9a"/><polygon points="50,74 28,50 50,50" fill="#7552c7"/><polygon points="28,50 50,29 50,50" fill="#4e348d"/></svg></div>
+        <strong id="dice-result">Der Würfel entscheidet …</strong>
+      </div>
+    </div>
+    <div id="coin-overlay" class="coin-overlay" aria-live="polite" aria-atomic="true">
+      <div class="coin-card">
+        <p>MÜNZWURF</p>
+        <div class="coin"><span class="coin-face coin-front">+20%</span><span class="coin-face coin-back">−20%</span></div>
+        <strong id="coin-result">Die Münze fliegt …</strong>
+      </div>
+    </div>
+    <div id="player-modal" class="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+      <div class="player-modal-card">
+        <p class="eyebrow">WILLKOMMEN</p>
+        <h2 id="player-modal-title">Wie heißt du?</h2>
+        <p>das Namensschild jedes Spielers hat eine ander Farbe.
+Erledigst du eine Aufgabe gemeinsam mit einer Person, die eine andere Farbe hat als du, gibt es einen Bonus: +30 % Punkte auf diese Aufgabe! Teamwork zahlt sich aus! 🎉</p>
+        <label class="player-search" for="player-name">DEIN NAME<div class="player-search-row suggestion-host"><input id="player-name" autocomplete="name" placeholder="Namen eingeben" /><button id="confirm-player" type="button">Bestätigen</button><div class="name-suggestions" hidden></div></div><span id="player-colour-status">Name in der Gästeliste suchen</span></label>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
